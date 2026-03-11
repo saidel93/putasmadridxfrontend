@@ -7,12 +7,10 @@ import type { SiteSettings } from './types'
 /* ───────────────────────────────────────────── */
 
 export const client = createClient({
-  projectId:
-    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'e8skho1c',
-  dataset:
-    process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'e8skho1c',
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
   apiVersion: '2024-01-01',
-  useCdn: false, // IMPORTANT for instant updates
+  useCdn: false,
 })
 
 const builder = imageUrlBuilder(client)
@@ -79,9 +77,9 @@ export function getProfileMetaTitle(profile: any): string {
   const age = profile?.age ? `, ${profile.age}` : ''
   const ville = profile?.ville?.nom
     ? `à ${profile.ville.nom}`
-    : 'au Québec'
+    : 'en Espagne'
 
-  return `${nom}${age} ${ville} – RendezVous Québec`
+  return `${nom}${age} ${ville} – Putas Madrid`
 }
 
 export function getProfileMetaDesc(profile: any): string {
@@ -89,7 +87,7 @@ export function getProfileMetaDesc(profile: any): string {
   if (profile?.bio) return firstWords(profile.bio, 20)
   if (profile?.tagline) return profile.tagline
 
-  return `Découvrez ${profile?.nom || 'ce profil'} sur RendezVous Québec.`
+  return `Découvrez ${profile?.nom || 'ce profil'} sur Putas Madrid.`
 }
 
 /* ───────────────────────────────────────────── */
