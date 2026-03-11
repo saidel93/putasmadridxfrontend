@@ -3,7 +3,7 @@ import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
-import { client, TRANSLATIONS_QUERY } from '@/lib/sanity'
+import { client, UI_TEXTS_QUERY } from '@/lib/sanity'
 import { buildDictionary } from '@/lib/i18n'
 
 export const metadata: Metadata = {
@@ -34,20 +34,16 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const siteSlug = process.env.NEXT_PUBLIC_SITE_SLUG || 'putas-madrid-x'
   const locale = 'es'
 
   let dict: Record<string, string> = {}
 
   try {
-    const rows = await client.fetch(TRANSLATIONS_QUERY, {
-      siteSlug,
-      locale,
-    })
+    const rows = await client.fetch(UI_TEXTS_QUERY)
 
     dict = buildDictionary(Array.isArray(rows) ? rows : [])
   } catch (err) {
-    console.error('❌ TRANSLATIONS FETCH ERROR:', err)
+    console.error('❌ UI TEXTS FETCH ERROR:', err)
     dict = {}
   }
 
